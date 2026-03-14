@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Programação News</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    h1 { text-align: center; color: #2c3e50; }
+    section { margin-bottom: 50px; }
+    article { margin-bottom: 30px; border-bottom: 1px solid #ddd; padding-bottom: 20px; }
+    h2 { color: #3498db; }
+    .date { font-size: 14px; color: #888; }
+    .btn { margin: 5px; padding: 10px 20px; background-color: #3498db; color: #fff;
+           border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    .btn:hover { background-color: #2980b9; }
+    .center { text-align: center; margin-top: 30px; }
+  </style>
+</head>
+<body>
+  <h1 id="titulo">📰 Programação News</h1>
+
+  <!-- Área dinâmica onde aparece o jornal -->
+  <div id="conteudo"></div>
+
+  <div class="center">
+    <button class="btn" onclick="mostrarAnterior()">⬅️ Jornal Anterior</button>
+    <button class="btn" onclick="mostrarProximo()">➡️ Próximo Jornal</button>
+  </div>
+
+  <div class="center">
+    <h2>🌍 Escolha o idioma:</h2>
+    <button class="btn" onclick="mudarIdioma('pt')">Português-BR</button>
+    <button class="btn" onclick="mudarIdioma('en')">English-US</button>
+  </div>
+
+  <script>
+    // Conteúdo das edições em PT-BR e EN-US
+    const traducoes = {
+      pt: [
+        {
+          linguagens: { titulo: "🚀 Lançamento do Java 21", data: "Publicado em 19 de setembro de 2023", texto: "O Java 21 trouxe novos recursos como Virtual Threads e Pattern Matching para switch, tornando o desenvolvimento mais eficiente e escalável." },
+          web: { titulo: "🌐 Frameworks Web em Alta", data: "Publicado em 10 de janeiro de 2026", texto: "React e Vue continuam dominando o cenário de front-end, mas o Svelte vem ganhando espaço pela sua simplicidade e eficiência." },
+          mobile: { titulo: "📱 Flutter 3.0", data: "Publicado em 5 de março de 2026", texto: "O Flutter 3.0 traz melhorias de performance e suporte ampliado para plataformas desktop, consolidando-se como opção multiplataforma." },
+          ai: { titulo: "🤖 Inteligência Artificial no Código", data: "Publicado em 14 de março de 2026", texto: "Ferramentas de IA estão ajudando programadores a escrever código mais rápido e com menos erros, revolucionando o dia a dia das equipes de desenvolvimento." },
+          carreira: { titulo: "💼 Carreira em TI", data: "Publicado em 1 de fevereiro de 2026", texto: "O mercado de tecnologia segue aquecido, com alta demanda por desenvolvedores especializados em cloud, segurança e inteligência artificial." }
+        },
+        {
+          linguagens: { titulo: "🚀 Python 4.0 anunciado", data: "Publicado em 20 de março de 2026", texto: "O Python 4.0 promete melhorias de performance e novos recursos de tipagem estática opcional." },
+          web: { titulo: "🌐 WebAssembly cresce", data: "Publicado em 21 de março de 2026", texto: "WebAssembly está sendo cada vez mais usado para rodar aplicações complexas diretamente no navegador." },
+          mobile: { titulo: "📱 Swift 6", data: "Publicado em 22 de março de 2026", texto: "A Apple lançou o Swift 6 com foco em segurança e interoperabilidade." },
+          ai: { titulo: "🤖 IA generativa em destaque", data: "Publicado em 23 de março de 2026", texto: "Ferramentas de IA generativa estão transformando o desenvolvimento de software e design." },
+          carreira: { titulo: "💼 Mercado de DevOps", data: "Publicado em 24 de março de 2026", texto: "Profissionais de DevOps estão entre os mais procurados em 2026." }
+        }
+      ],
+      en: [
+        {
+          linguagens: { titulo: "🚀 Java 21 Release", data: "Published on September 19, 2023", texto: "Java 21 introduced new features such as Virtual Threads and Pattern Matching for switch, making development more efficient and scalable." },
+          web: { titulo: "🌐 Web Frameworks Rising", data: "Published on January 10, 2026", texto: "React and Vue continue to dominate the front-end scene, but Svelte is gaining ground for its simplicity and efficiency." },
+          mobile: { titulo: "📱 Flutter 3.0", data: "Published on March 5, 2026", texto: "Flutter 3.0 brings performance improvements and expanded support for desktop platforms, consolidating itself as a cross-platform option." },
+          ai: { titulo: "🤖 Artificial Intelligence in Code", data: "Published on March 14, 2026", texto: "AI tools are helping programmers write code faster and with fewer errors, revolutionizing daily development work." },
+          carreira: { titulo: "💼 Careers in IT", data: "Published on February 1, 2026", texto: "The tech market remains hot, with high demand for developers specialized in cloud, security, and artificial intelligence." }
+        },
+        {
+          linguagens: { titulo: "🚀 Python 4.0 Announced", data: "Published on March 20, 2026", texto: "Python 4.0 promises performance improvements and new optional static typing features." },
+          web: { titulo: "🌐 WebAssembly Growth", data: "Published on March 21, 2026", texto: "WebAssembly is increasingly used to run complex applications directly in the browser." },
+          mobile: { titulo: "📱 Swift 6", data: "Published on March 22, 2026", texto: "Apple released Swift 6 focusing on security and interoperability." },
+          ai: { titulo: "🤖 Generative AI Highlight", data: "Published on March 23, 2026", texto: "Generative AI tools are transforming software development and design." },
+          carreira: { titulo: "💼 DevOps Market", data: "Published on March 24, 2026", texto: "DevOps professionals are among the most sought-after in 2026." }
+        }
+      ]
+    };
+
+    let idioma = 'pt';
+    let indice = 0;
+
+    function render() {
+      const edicao = traducoes[idioma][indice];
+      document.getElementById("conteudo").innerHTML = `
+        <section>
+          <article>
+            <h2>${edicao.linguagens.titulo}</h2>
+            <p class="date">${edicao.linguagens.data}</p>
+            <p>${edicao.linguagens.texto}</p>
+          </article>
+          <article>
+            <h2>${edicao.web.titulo}</h2>
+            <p class="date">${edicao.web.data}</p>
+            <p>${edicao.web.texto}</p>
+          </article>
+          <article>
+            <h2>${edicao.mobile.titulo}</h2>
+            <p class="date">${edicao.mobile.data}</p>
+            <p>${edicao.mobile.texto}</p>
+          </article>
+          <article>
+            <h2>${edicao.ai.titulo}</h2>
+            <p class="date">${edicao.ai.data}</p>
+            <p>${edicao.ai.texto}</p>
+          </article>
+          <article>
+            <h2>${edicao.carreira.titulo}</h2>
+            <p class="date">${edicao.carreira.data}</p>
+            <p>${edicao.carreira.texto}</p>
+          </article>
+        </section>
+      `;
+    }
+
+    function mostrarProximo() {
+      indice++;
+      if (indice >= traducoes[idioma].length) indice = 0;
+      render();
+    }
+
+    function mostrarAnterior() {
+      indice--;
+      if (indice < 0) indice = traducoes[idioma].length - 1;
+      render();
+    }
+
+    function mudarIdioma(lang) {
+      idioma = lang;
+      render();
+    }
+
+    // Inicializa com a primeira edição em PT-BR
+    render();
+  </script>
+</body>
+</html>
